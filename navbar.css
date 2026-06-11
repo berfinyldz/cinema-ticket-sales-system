@@ -1,0 +1,53 @@
+body{
+    margin: 0px;
+}
+.navbar
+{
+    position: fixed;
+    width: 100%;
+    height: 75px;
+    z-index: 1;
+    background-color: rgb(32, 32, 32);
+    display: flex;
+    border-bottom: 2px solid rgb(111, 7, 7);
+}
+.logo
+{
+    margin-top: 20px;
+    margin-left: 10px;
+    color: rgb(114, 4, 4);
+    font-weight: bold;
+    font-size: 25px;
+    font-family: 'Oswald', sans-serif;
+}
+#arama{
+    border-radius: 10px;
+    background: transparent;
+    color: rgb(254, 252, 250);
+    width: 300px;
+    height: 20px;
+}
+.yanmenu
+{
+    margin-left: auto;
+    display: flex;
+}
+.yanmenu li
+{
+    cursor: pointer;
+    color: #d7d2d2;
+    font-family: 'Oswald', sans-serif;
+    font-size: 18px;
+    list-style: none;
+    margin: 10px;
+}
+
+@media (max-width: 700px) {
+    .yanmenu
+    {
+        display: none;
+    }
+    .navbar{
+        height: 55px;
+    }
+}

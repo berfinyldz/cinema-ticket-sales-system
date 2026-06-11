@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/navbar.css">
+    <link rel="stylesheet" href="css/filmlercss.css">
+    <title>CinemaX</title>
+</head>
+<body>
+    
+<div class="navbar">
+    <div class="logo">Cinema<span style="color: rgb(193, 179, 179);">X</span></div>
+    <ul class="yanmenu">
+        <li><input id="arama" type="search" placeholder="Film ara..."></li>
+        <li><a href="index.html" style="text-decoration: none; color: #d7d2d2;">Vizyondakiler</a></li>
+        <li></li>
+        <li></li>
+        <li></li>
+        <li></li>
+        <li></li>
+        <li></li>
+        <li></li>
+    </ul>
+    <div class="iconmenu"></div>
+</div>
+
+<br><br><br>
+<p class="vizyondakiler"><i>VİZYONDAKİ FİLMLER</i></p>
+<div class="filmler">
+     <div class="film" id="film1">
+        <span class="filmad">The Conjuring</span>
+        <span id="filmdetay">1s 45dk</span>
+        <a href="page/biletal.html"><button>BİLET AL</button></a></div>
+    <div class="film" id="film2">
+        <span class="filmad">Dune</span>
+        <span id="filmdetay">2s 35dk</span>
+        <a href="page/biletal.html"><button>BİLET AL</button></a></div>
+    <div class="film" id="film3">
+        <span class="filmad">Fast and Furious</span>
+        <span id="filmdetay">1s 46dk</span>
+        <a href="page/biletal.html"><button>BİLET AL</button></a></div>
+    <div class="film" id="film4">
+        <span class="filmad">Gravity</span>
+        <span id="filmdetay">1s 31dk</span>
+        <a href="page/biletal.html"><button>BİLET AL</button></a></div>
+    <div class="film" id="film5">
+        <span class="filmad">İnterstellar</span>
+        <span id="filmdetay">2s 49dk</span>
+        <a href="page/biletal.html"><button>BİLET AL</button></a></div>
+    <div class="film" id="film6">
+        <span class="filmad">Karayip Korsanları</span>
+        <span id="filmdetay">2s 23dk</span>
+        <a href="page/biletal.html"><button>BİLET AL</button></a></div>
+    <div class="film" id="film7">
+        <span class="filmad">Promethus</span>
+        <span id="filmdetay">2s 4dk</span>
+        <a href="page/biletal.html"><button>BİLET AL</button></a></div>
+    <div class="film" id="film8">
+        <span class="filmad">The Game</span>
+        <span id="filmdetay">2s 9dk</span>
+        <a href="page/biletal.html"><button>BİLET AL</button></a></div>
+    </div>
+    <footer>Web Teknolojilerine Giriş Final Projesi <br> copyright berfin yıldız </footer>
+</body>
+
+
+<script>
+    const input = document.getElementById("arama");
+    const filmler= document.querySelectorAll(".film");
+
+    input.addEventListener("input", function(){
+        const aranan = this.value.toLowerCase();
+
+        filmler.forEach(film=>{
+            const isim = film.querySelector(".filmad").textContent.toLocaleLowerCase();
+
+            if(isim.includes(aranan)) film.style.display = "block";
+            else film.style.display = "none";
+        });
+
+    });
+
+</script>
+</html>
+
+

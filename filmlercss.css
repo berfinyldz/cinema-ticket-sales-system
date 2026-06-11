@@ -1,0 +1,152 @@
+body{
+    background: #111;
+}
+.vizyondakiler{
+    word-break: break-all;
+    font-weight: bold;
+    text-align: left;
+    margin-left: 9%;
+    font-size: 40px;
+    color: white;
+}
+
+.filmler{
+    overflow: hidden;
+    background: #1c1c1c;
+    justify-content: center;
+    text-align: center;
+    display: flex;
+    flex-wrap: wrap;
+}
+    
+.filmler div{
+    position: relative;
+    display: inline-block;
+    margin: 20px;
+    width: 270px;
+    height: 400px;
+    background-color: #ededed;
+    box-shadow: 5px 5px 5px rgb(47, 47, 47);
+}
+
+.filmler div:hover{
+    border: 2px solid rgb(91, 1, 1);
+    transform: translateY(-5px);
+    transition: 0.3s;
+    
+}
+.filmler button{
+    margin-top: 345px;
+    background-color: rgb(160, 13, 13);
+    color: white;
+    border: none;
+    border-radius: 5px;
+    width: 250px;
+    height: 40px;
+}
+.filmler button:hover{
+    background-color: rgb(148, 9, 9);
+}
+.filmad{
+    position: absolute;
+    margin-top: 290px;
+    font-family: 'Oswald', sans-serif;
+    font-size: 18px;
+    color: white;
+}
+#filmdetay{
+    position: absolute;
+    margin-top: 318px;
+    font-family: 'Times New Roman', Times, serif;
+    color: #c2c2c2b7;
+    font-size: 15px;
+}
+footer{
+    width: 100%;
+    height: 30px;
+    text-align: center;
+    color: #ffffffaa;
+}
+/*RESPONSİVE*/
+@media (max-width: 700px) {
+    .vizyondakiler{
+    margin-left: 7%;
+    font-size: 35px;
+}
+    .filmler div{
+        width: 200px;
+        height: 320px;
+    }
+    .filmler button{
+    margin-top: 270px;
+    width: 190px;
+    height: 40px
+    }
+    .filmad{
+    margin-top: 225px;
+    font-size: 18px;
+}
+#filmdetay{
+    margin-top: 250px;
+}
+}
+
+
+
+
+
+
+
+
+
+
+
+
+/*FİLM KARTLARI ARKAPLAN İŞLEMLERİ*/
+#film1{
+    background: url(../img/conjuring.jpg);
+    background-repeat: no-repeat;
+    background-position: top; 
+    background-size: 100% 70%;
+    
+}
+#film2{
+    background: url(../img/dune.jpg);
+    background-repeat: no-repeat;
+    background-position: top; 
+    background-size: 100% 70%;
+}
+#film3{
+    background: url(../img/fastandfurious.jpg);
+    background-repeat: no-repeat;
+    background-position: top; 
+    background-size: 100% 70%;
+}
+#film4{
+    background: url(../img/gravity.jpg);
+    background-repeat: no-repeat;
+    background-position: top; 
+    background-size: 100% 70%;
+}
+#film5{
+    background: url(../img/interstellar.jpg);
+    background-repeat: no-repeat;
+    background-position: top; 
+    background-size: 100% 70%;
+}#film6{
+    background: url(../img/karayipkorsanlari.jpg);
+    background-repeat: no-repeat;
+    background-position: top; 
+    background-size: 100% 70%;
+}#film7{
+    background: url(../img/promethus.jpg);
+    background-repeat: no-repeat;
+    background-position: top; 
+    background-size: 100% 70%;
+}
+#film8{
+    background: url(../img/thegame.jpg);
+    background-repeat: no-repeat;
+    background-position: top; 
+    background-size: 100% 70%;
+}

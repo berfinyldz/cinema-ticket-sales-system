@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="../css/satinalmaekrani.css">
+<link rel="stylesheet" href="../css/navbar.css">
+<title>Satnı Alma Ekranı</title>
+</head>
+<body>
+    <div class="navbar">
+    <div class="logo">Cinema<span style="color: rgb(193, 179, 179);">X</span></div>
+    <ul class="yanmenu">
+        <li><a href="../index.html" style="text-decoration: none; color: #d7d2d2;">Vizyondakiler</a></li>
+        <li></li>
+        <li></li>
+        
+        
+    </ul>
+    <div class="iconmenu"></div>
+</div>
+<br><br><br>
+<div class="anakapsayici">
+    
+    <div class="salon">
+        <div class="perde">PERDE</div>
+        <div class="koltuklar">
+            <button class="koltuk">A1</button>
+            <button class="koltuk">A2</button>
+            <button class="koltuk">A3</button>
+            <button class="koltuk">A4</button>
+            <button class="koltuk">A5</button>
+
+            <button class="koltuk">B1</button>
+            <button class="koltuk">B2</button>
+            <button class="koltuk">B3</button>
+            <button class="koltuk">B4</button>
+            <button class="koltuk">B5</button>
+
+            <button class="koltuk">C1</button>
+            <button class="koltuk">C2</button>
+            <button class="koltuk">C3</button>
+            <button class="koltuk">C4</button>
+            <button class="koltuk">C5</button>
+        </div>
+    </div>
+    <div class="satinalmaalani">
+        <h2> Bilet Bilgileri</h2>
+
+        <h3><i>Seans Tarihi</i></h3>
+        <input type="date" id="seans">
+
+        <br><br>
+
+        <div id="secilenKoltuklar"></div>
+        <div class="toplam">
+            Toplam: <span id="toplamTutar">0</span> TL
+        </div>
+        <h3> Kart Bilgileri</h3>
+        <input type="text" placeholder="Kart Sahibi" id="kartsahibi">
+ 
+        <input type="number" min="10000000000" max="99999999999" placeholder="Kart Numarası" id="kartno">
+
+        <input type="date" placeholder="Son Kullanma Tarihi" id="sonkullanmatarihi">
+
+        <input type="number" min="100" max="999" placeholder="CVV" id="cvv">
+
+        <button id="satinAlButonu" class="satinal">Satın Al</button>
+    </div>
+</div>
+
+<script>
+let secilenKoltuklar = [];
+
+let koltuklar = document.querySelectorAll(".koltuk");
+
+for(let i=0;i<koltuklar.length;i++){
+
+    koltuklar[i].onclick = function(){
+
+        let koltukNo = this.innerText; 
+
+        if(this.classList.contains("secili")){
+
+            this.classList.remove("secili");
+
+            for(let j=0;j<secilenKoltuklar.length;j++){
+
+                if(secilenKoltuklar[j].koltuk == koltukNo){
+
+                    secilenKoltuklar.splice(j,1);
+                    break;
+                }
+            }
+
+        }
+        else{
+
+            this.classList.add("secili");
+
+            secilenKoltuklar.push({
+                koltuk:koltukNo,
+                tip:"Tam"
+            });
+        }
+
+        ekraniGuncelle();
+    }
+}
+
+function ekraniGuncelle(){
+
+    let alan = document.getElementById("secilenKoltuklar");
+
+    alan.innerHTML="";
+
+    let toplam = 0;
+
+    for(let i=0;i<secilenKoltuklar.length;i++){
+
+        let fiyat;
+
+        if(secilenKoltuklar[i].tip=="Tam"){
+            fiyat=250;
+        }
+        else{
+            fiyat=180;
+        }
+
+        toplam += fiyat;
+
+        alan.innerHTML += `
+        <div class="secilenkoltuk">
+
+            <b>Koltuk : ${secilenKoltuklar[i].koltuk}</b>
+
+            <select onchange="biletTipiDegistir(${i},this.value)">
+                <option value="Tam"
+                ${secilenKoltuklar[i].tip=="Tam" ? "selected" : ""}>
+                Tam
+                </option>
+
+                <option value="Öğrenci"
+                ${secilenKoltuklar[i].tip=="Öğrenci" ? "selected" : ""}>
+                Öğrenci
+                </option>
+            </select>
+
+            <p style="margin-top:8px;">
+            Fiyat : ${fiyat} TL
+            </p>
+
+        </div>
+        `;
+    }
+
+    document.getElementById("toplamTutar").innerText = toplam;
+}
+
+function biletTipiDegistir(index,yeniTip){
+
+    secilenKoltuklar[index].tip = yeniTip;
+
+    ekraniGuncelle();
+}
+document.getElementById("satinAlButonu").onclick = function(){
+
+    const kartsahibi=document.getElementById("kartsahibi")
+    const kartno=document.getElementById("kartno")
+    const sonkullanmatarihi=document.getElementById("sonkullanmatarihi")
+    const cvv=document.getElementById("cvv")
+
+    if(secilenKoltuklar.length == 0){
+
+        alert("Lütfen koltuk seçiniz.");
+        return;
+    }
+    if(kartsahibi.value.trim()=="" || kartno.value.trim()=="" || sonkullanmatarihi.value.trim()=="" || cvv.value.trim()==""){
+
+        alert("Lütfen kart bilgilerini düzgün girin.");
+        return;
+    }
+
+    for(let i=0;i<koltuklar.length;i++){
+
+        for(let j=0;j<secilenKoltuklar.length;j++){
+
+            if(koltuklar[i].innerText == secilenKoltuklar[j].koltuk){
+
+                koltuklar[i].classList.remove("secili");
+                koltuklar[i].classList.add("dolu");
+
+                koltuklar[i].disabled = true;
+            }
+        }
+    }
+
+    alert("Satın alma işlemi başarılı.");
+
+    secilenKoltuklar = [];
+
+    ekraniGuncelle();
+}
+</script>
+
+</body>
+</html>
